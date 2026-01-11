@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>投稿を編集</h2>
+  <form action="/update/{{ post.id }}" method="post" class="post-form">
+    <label>タイトル<br>
+      <input type="text" name="title" required maxlength="200" value="{{ post.title | e }}">
+    </label>
+    <label>本文<br>
+      <textarea name="body" rows="6" required>{{ post.body | e }}</textarea>
+    </label>
+    <div>
+      <button type="submit">更新する</button>
+      <a class="button" href="/">キャンセル</a>
+    </div>
+  </form>
+{% endblock %}

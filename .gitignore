@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+posts.db
+app.log
+.pytest_cache/
+.vscode/
+arapon.pem
+*.sqlite3
+.DS_Store
+env/
+coverage.xml
+node_modules/

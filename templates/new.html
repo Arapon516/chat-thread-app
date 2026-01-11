@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>新しい投稿</h2>
+  <form action="/create" method="post" class="post-form">
+    <label>タイトル<br>
+      <input type="text" name="title" required maxlength="200">
+    </label>
+    <label>本文<br>
+      <textarea name="body" rows="6" required></textarea>
+    </label>
+    <div>
+      <button type="submit">投稿する</button>
+      <a class="button" href="/">キャンセル</a>
+    </div>
+  </form>
+{% endblock %}

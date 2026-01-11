@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="posts">
+    {% if posts|length > 0 %}
+      {% for post in posts %}
+        <article class="post">
+          <h2>{{ post.title }}</h2>
+          <div class="meta">#{{ post.id }} • {{ post.created_at }}</div>
+          <p>{{ post.body | e }}</p>
+          <div class="actions">
+            <a class="button" href="/edit/{{ post.id }}">編集</a>
+            <form action="/delete/{{ post.id }}" method="post" style="display:inline">
+              <button type="submit" onclick="return confirm('削除してもよいですか？')">削除</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>投稿はまだありません。</p>
+    {% endif %}
+  </section>
+
+  <nav class="pagination">
+    {% if total_pages > 1 %}
+      {% if page > 1 %}
+        <a href="?page={{ page-1 }}">前へ</a>
+      {% endif %}
+      <span>ページ {{ page }} / {{ total_pages }}</span>
+      {% if page < total_pages %}
+        <a href="?page={{ page+1 }}">次へ</a>
+      {% endif %}
+    {% endif %}
+  </nav>
+{% endblock %}
